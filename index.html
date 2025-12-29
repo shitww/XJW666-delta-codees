@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XJW666三角洲行动改枪码库</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --danger-color: #ea4335;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --light-text: #ffffff;
+            --muted-text: #b0b0b0;
+            --border-color: #333333;
+            --section-color-1: #2a4365;
+            --section-color-2: #234e52;
+            --section-color-3: #5d4037;
+            --section-color-4: #22543d;
+            --section-color-5: #702459;
+            --section-color-6: #744210;
+            --section-color-7: #1a365d;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "XJW666";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 180px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            z-index: 0;
+            letter-spacing: 10px;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-text {
+            color: #ffd700;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            color: #fff;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 2px solid var(--border-color);
+            background-color: #2d2d2d;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted-text);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 18px;
+            background-color: #2d2d2d;
+            border: 2px solid var(--border-color);
+            color: var(--light-text);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            background-color: #3d3d3d;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .add-btn {
+            padding: 12px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .add-btn:hover {
+            background-color: #2e8b57;
+        }
+        
+        .weapon-category {
+            margin-bottom: 40px;
+        }
+        
+        .category-header {
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        
+        .category-count {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .weapon-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .weapon-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .weapon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .weapon-header {
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .weapon-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .weapon-price {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .weapon-desc {
+            padding: 15px 18px;
+            color: var(--muted-text);
+            font-size: 0.95rem;
+            min-height: 60px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .weapon-code {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-text {
+            font-family: 'Courier New', monospace;
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            border-radius: 5px;
+            flex-grow: 1;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin-right: 15px;
+            font-size: 0.95rem;
+            color: #4fc3f7;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .copy-btn, .edit-btn, .delete-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s;
+            color: white;
+        }
+        
+        .copy-btn {
+            background-color: var(--primary-color);
+        }
+        
+        .copy-btn:hover {
+            background-color: #0d62d9;
+        }
+        
+        .edit-btn {
+            background-color: #f57c00;
+        }
+        
+        .edit-btn:hover {
+            background-color: #e65100;
+        }
+        
+        .delete-btn {
+            background-color: var(--danger-color);
+        }
+        
+        .delete-btn:hover {
+            background-color: #c62828;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--muted-text);
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-logo {
+            color: #ffd700;
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted-text);
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--muted-text);
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 2px solid var(--border-color);
+            background-color: #2d2d2d;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .cancel-btn, .save-btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .cancel-btn {
+            background-color: #666;
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #777;
+        }
+        
+        .save-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background-color: #2e8b57;
+        }
+        
+        @media (max-width: 768px) {
+            .weapon-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            header::before {
+                font-size: 100px;
+            }
+        }
+        
+        /* 类别颜色 */
+        .category-battle-rifle .category-header { background-color: var(--section-color-1); }
+        .category-sniper-rifle .category-header { background-color: var(--section-color-2); }
+        .category-marksman-rifle .category-header { background-color: var(--section-color-3); }
+        .category-assault-rifle .category-header { background-color: var(--section-color-4); }
+        .category-smg .category-header { background-color: var(--section-color-5); }
+        .category-compact-rifle .category-header { background-color: var(--section-color-6); }
+        .category-machine-gun .category-header { background-color: var(--section-color-7); }
+        
+        /* 空状态样式 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted-text);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* 复制成功提示 */
+        .copy-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .copy-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* XJW666品牌样式 */
+        .brand-badge {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-badge">XJW666</div>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-crosshairs"></i> <span class="logo-text">XJW666</span> 三角洲行动改枪码库</h1>
+                <p class="subtitle">收集并管理所有武器的改枪码，随时查看使用。代码可直接复制到游戏中使用，价格单位为万（游戏内货币）。</p>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="搜索武器名称、描述或代码...">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="battle-rifle">战斗步枪</button>
+                <button class="filter-btn" data-filter="sniper-rifle">狙击步枪</button>
+                <button class="filter-btn" data-filter="marksman-rifle">射手步枪</button>
+                <button class="filter-btn" data-filter="assault-rifle">突击步枪</button>
+                <button class="filter-btn" data-filter="smg">冲锋枪</button>
+                <button class="filter-btn" data-filter="compact-rifle">紧凑突击步枪</button>
+                <button class="filter-btn" data-filter="machine-gun">通用机枪</button>
+            </div>
+            
+            <button class="add-btn" id="addWeaponBtn">
+                <i class="fas fa-plus"></i> 添加新枪码
+            </button>
+        </div>
+        
+        <!-- 武器类别将通过JavaScript动态生成 -->
+        <div id="weaponsContainer">
+            <!-- 内容将由JavaScript生成 -->
+        </div>
+        
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>未找到匹配的改枪码</h3>
+            <p>尝试使用其他关键词或筛选条件</p>
+        </div>
+    </main>
+    
+    <footer class="container">
+        <p><span class="footer-logo">XJW666</span> 三角洲行动改枪码库 &copy; 2023 | 代码格式：6IKXXXXXXXXXXXXXXXXXX | 共 <span id="totalCount">0</span> 个改枪码</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">专业改枪码分享平台 | 持续更新最新代码</p>
+    </footer>
+    
+    <!-- 添加/编辑武器模态框 -->
+    <div class="modal" id="weaponModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalTitle">添加新武器</span>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <form id="weaponForm">
+                <input type="hidden" id="weaponId">
+                
+                <div class="form-group">
+                    <label for="weaponName">武器名称 *</label>
+                    <input type="text" id="weaponName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weaponCategory">武器类别 *</label>
+                    <select id="weaponCategory" required>
+                        <option value="">选择类别</option>
+                        <option value="battle-rifle">战斗步枪</option>
+                        <option value="sniper-rifle">狙击步枪</option>
+                        <option value="marksman-rifle">射手步枪</option>
+                        <option value="assault-rifle">突击步枪</button>
+                        <option value="smg">冲锋枪</option>
+                        <option value="compact-rifle">紧凑突击步枪</option>
+                        <option value="machine-gun">通用机枪</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weaponPrice">价格（万） *</label>
+                    <input type="number" id="weaponPrice" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weaponDescription">描述</label>
+                    <textarea id="weaponDescription" placeholder="例如：超满改消音、双流模块重型激光枪等"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weaponCode">改枪码 *</label>
+                    <input type="text" id="weaponCode" required placeholder="6IK569K00BUV6L5Q0JDBD">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelBtn">取消</button>
+                    <button type="submit" class="save-btn">保存改枪码</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 复制成功提示 -->
+    <div class="copy-notification" id="copyNotification">
+        <i class="fas fa-check-circle"></i>
+        <span>改枪码已复制到剪贴板！</span>
+    </div>
+    
+    <script>
+        // 从TXT文件中提取的数据
+        const initialWeapons = [
+            // 战斗步枪
+            { id: 1, name: "M7战斗步枪", category: "battle-rifle", price: 110, description: "超满改消音", code: "6IK569K00BUV6L5Q0JDBD" },
+            { id: 2, name: "M7战斗步枪", category: "battle-rifle", price: 110, description: "双流模块重型激光枪", code: "6IK71K800BUV6L5Q0JDBD" },
+            { id: 3, name: "M7战斗步枪", category: "battle-rifle", price: 107, description: "二倍", code: "6IK6PH000BUV6L5Q0JDBD" },
+            { id: 4, name: "M7战斗步枪", category: "battle-rifle", price: 120, description: "3倍镜双闪", code: "6IK77OG00BUV6L5Q0JDBD" },
+            { id: 5, name: "M7战斗步枪", category: "battle-rifle", price: 100, description: "3倍骨架", code: "6IK7BB800BUV6L5Q0JDBD" },
+            { id: 6, name: "M7战斗步枪", category: "battle-rifle", price: 50, description: "3倍镜短管", code: "6IK7D4400BUV6L5Q0JDBD" },
+            { id: 7, name: "M7战斗步枪", category: "battle-rifle", price: 54, description: "高操纵短管", code: "6IK573O00BUV6L5Q0JDBD" },
+            { id: 8, name: "M7战斗步枪", category: "battle-rifle", price: 30, description: "平民无枪管", code: "6IK8DC000BUV6L5Q0JDBD" },
+            { id: 9, name: "ASh-12战斗步枪", category: "battle-rifle", price: 58, description: "0腰射满改", code: "6IK8E7G00BUV6L5Q0JDBD" },
+            { id: 10, name: "ASh-12战斗步枪", category: "battle-rifle", price: 47, description: "99腰射满改", code: "6IK8EPK00BUV6L5Q0JDBD" },
+            
+            // 狙击步枪
+            { id: 11, name: "AWM狙击步枪", category: "sniper-rifle", price: 80, description: "AWM狙击步枪", code: "6IK7DGG00BUV6L5Q0JDBD" },
+            
+            // 射手步枪
+            { id: 12, name: "M14射手步枪", category: "marksman-rifle", price: 73, description: "影袭双垂直满改(高后座)", code: "6IK6UO800BUV6L5Q0JDBD" },
+            { id: 13, name: "M14射手步枪", category: "marksman-rifle", price: 73, description: "骨架双垂直满改(高据枪)", code: "6IK70GG00BUV6L5Q0JDBD" },
+            { id: 14, name: "M14射手步枪", category: "marksman-rifle", price: 78, description: "大弹鼓幻影影袭", code: "6IK6UEC00BUV6L5Q0JDBD" },
+            { id: 15, name: "M14射手步枪", category: "marksman-rifle", price: 78, description: "轻语幻影闪电大弹鼓", code: "6IK6TVS00BUV6L5Q0JDBD" },
+            { id: 16, name: "M14射手步枪", category: "marksman-rifle", price: 55, description: "半改", code: "6IK6V2800BUV6L5Q0JDBD" },
+            { id: 17, name: "M14射手步枪", category: "marksman-rifle", price: 52, description: "短管88腰射", code: "6IK6VH000BUV6L5Q0JDBD" },
+            { id: 18, name: "M14射手步枪", category: "marksman-rifle", price: 35, description: "单沙暴", code: "6IK718400BUV6L5Q0JDBD" },
+            { id: 19, name: "SKS射手步枪", category: "marksman-rifle", price: 47, description: "无", code: "6IK7TLS00BUV6L5Q0JDBD" },
+            { id: 20, name: "SR-25射手步枪", category: "marksman-rifle", price: 67, description: "2\\4短管", code: "6IK7UOG00BUV6L5Q0JDBD" },
+            { id: 21, name: "PSG-1射手步枪", category: "marksman-rifle", price: 50, description: "无屁股+扳机", code: "6IK7V8K00BUV6L5Q0JDBD" },
+            { id: 22, name: "杠杆式步枪", category: "marksman-rifle", price: 25, description: "副枪狙", code: "6IK7T5G00BUV6L5Q0JDBD" },
+            { id: 23, name: "杠杆式步枪", category: "marksman-rifle", price: 24, description: "满腰射", code: "6IK7TBK00BUV6L5Q0JDBD" },
+            
+            // 突击步枪
+            { id: 24, name: "K416突击步枪", category: "assault-rifle", price: 70, description: "轻语满改", code: "6IK57L000BUV6L5Q0JDBD" },
+            { id: 25, name: "K416突击步枪", category: "assault-rifle", price: 66, description: "近战89腰射轻语双闪", code: "6IK7K3800BUV6L5Q0JDBD" },
+            { id: 26, name: "K416突击步枪", category: "assault-rifle", price: 60, description: "93腰射m7消音单闪", code: "6IK7JC400BUV6L5Q0JDBD" },
+            { id: 27, name: "K416突击步枪", category: "assault-rifle", price: 52, description: "轻语垂直骨架稳定", code: "6IK7L4G00BUV6L5Q0JDBD" },
+            { id: 28, name: "K416突击步枪", category: "assault-rifle", price: 49, description: "斜握轻语性价比", code: "6IK7GTG00BUV6L5Q0JDBD" },
+            { id: 29, name: "K416突击步枪", category: "assault-rifle", price: 36, description: "腰射85消音66", code: "6IK7KJO00BUV6L5Q0JDBD" },
+            { id: 30, name: "AS Val突击步枪", category: "assault-rifle", price: 55, description: "满改斜握UR", code: "6IK5E1O00BUV6L5Q0JDBD" },
+            { id: 31, name: "AS Val突击步枪", category: "assault-rifle", price: 55, description: "标准密令ur", code: "6IK8C4G00BUV6L5Q0JDBD" },
+            { id: 32, name: "AS Val突击步枪", category: "assault-rifle", price: 59, description: "斜握65腰射", code: "6IK8BLG00BUV6L5Q0JDBD" },
+            { id: 33, name: "AS Val突击步枪", category: "assault-rifle", price: 30, description: "斜握半改", code: "6IK8BGC00BUV6L5Q0JDBD" },
+            { id: 34, name: "腾龙突击步枪", category: "assault-rifle", price: 26, description: "稳定导气", code: "6IJUVKC00BUV6L5Q0JDBD" },
+            { id: 35, name: "腾龙突击步枪", category: "assault-rifle", price: 53, description: "满腰射", code: "6IK5FCC00BUV6L5Q0JDBD" },
+            { id: 36, name: "腾龙突击步枪", category: "assault-rifle", price: 56, description: "满改", code: "6IK8FRC00BUV6L5Q0JDBD" },
+            { id: 37, name: "KC17突击步枪", category: "assault-rifle", price: 24, description: "没镭射", code: "6IK5FPS00BUV6L5Q0JDBD" },
+            { id: 38, name: "KC17突击步枪", category: "assault-rifle", price: 34, description: "改法类似", code: "6IK5GE000BUV6L5Q0JDBD" },
+            { id: 39, name: "KC17突击步枪", category: "assault-rifle", price: 45, description: "改法类似", code: "6IK5H2G00BUV6L5Q0JDBD" },
+            { id: 40, name: "KC17突击步枪", category: "assault-rifle", price: 57, description: "改法类似", code: "6IK5H3S00BUV6L5Q0JDBD" },
+            { id: 41, name: "MK47突击步枪", category: "assault-rifle", price: 72, description: "满腰射双闪", code: "6IK5I7800BUV6L5Q0JDBD" },
+            { id: 42, name: "MK47突击步枪", category: "assault-rifle", price: 80, description: "消音冠军同款", code: "6IK5IF800BUV6L5Q0JDBD" },
+            { id: 43, name: "MK47突击步枪", category: "assault-rifle", price: 30, description: "无枪管半改", code: "6IK5JMG00BUV6L5Q0JDBD" },
+            { id: 44, name: "AUG突击步枪", category: "assault-rifle", price: 25, description: "林树三倍集成", code: "6IK57BC00BUV6L5Q0JDBD" },
+            
+            // 冲锋枪
+            { id: 45, name: "MP7冲锋枪", category: "smg", price: 80, description: "月影满腰射双闪", code: "6IK81JK00BUV6L5Q0JDBD" },
+            { id: 46, name: "MP7冲锋枪", category: "smg", price: 60, description: "月影96腰满改", code: "6IK800C00BUV6L5Q0JDBD" },
+            { id: 47, name: "MP7冲锋枪", category: "smg", price: 38, description: "月影88腰性价比", code: "6IK8I8K00BUV6L5Q0JDBD" },
+            { id: 48, name: "MK4冲锋枪", category: "smg", price: 53, description: "94腰射满改", code: "6IK5K2G00BUV6L5Q0JDBD" },
+            { id: 49, name: "MK4冲锋枪", category: "smg", price: 24, description: "86腰射", code: "6IK5K3K00BUV6L5Q0JDBD" },
+            { id: 50, name: "勇士冲锋枪", category: "smg", price: 15, description: "60腰射", code: "6IK8AGO00BUV6L5Q0JDBD" },
+            { id: 51, name: "勇士冲锋枪", category: "smg", price: 10, description: "48腰射", code: "6IK8AHC00BUV6L5Q0JDBD" },
+            { id: 52, name: "SMG-45冲锋枪", category: "smg", price: 8, description: "鼠攻77腰射", code: "6IK89A400BUV6L5Q0JDBD" },
+            
+            // 紧凑突击步枪
+            { id: 53, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 75, description: "回声满改满腰射(高射程)", code: "6IK86OO00BUV6L5Q0JDBD" },
+            { id: 54, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 82, description: "多口径满改稳定", code: "6IK879K00BUV6L5Q0JDBD" },
+            { id: 55, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 82, description: "隐击消音", code: "6IK881S00BUV6L5Q0JDBD" },
+            { id: 56, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 70, description: "回声昊天同款", code: "6IK84NO00BUV6L5Q0JDBD" },
+            { id: 57, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 72, description: "多口径布鲁斯同款", code: "6IK84VS00BUV6L5Q0JDBD" },
+            { id: 58, name: "SR-3M紧凑突击步枪", category: "compact-rifle", price: 50, description: "林树移速流", code: "6IK82QG00BUV6L5Q0JDBD" },
+            
+            // 通用机枪
+            { id: 59, name: "PKM通用机枪", category: "machine-gun", price: 50, description: "骨架轻语", code: "6IK7SH400BUV6L5Q0JDBD" },
+            { id: 60, name: "PKM通用机枪", category: "machine-gun", price: 50, description: "消音闪电导轨", code: "6IK7RNO00BUV6L5Q0JDBD" },
+            { id: 61, name: "PKM通用机枪", category: "machine-gun", price: 50, description: "幻影轻语2倍", code: "6IK7QGC00BUV6L5Q0JDBD" }
+        ];
+
+        // 类别映射
+        const categoryMap = {
+            "battle-rifle": "战斗步枪",
+            "sniper-rifle": "狙击步枪",
+            "marksman-rifle": "射手步枪",
+            "assault-rifle": "突击步枪",
+            "smg": "冲锋枪",
+            "compact-rifle": "紧凑突击步枪",
+            "machine-gun": "通用机枪"
+        };
+
+        // 从本地存储获取武器数据或使用初始数据
+        let weapons = JSON.parse(localStorage.getItem('deltaWeapons')) || initialWeapons;
+        let nextId = weapons.length > 0 ? Math.max(...weapons.map(w => w.id)) + 1 : 62;
+
+        // DOM元素
+        const weaponsContainer = document.getElementById('weaponsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const addWeaponBtn = document.getElementById('addWeaponBtn');
+        const weaponModal = document.getElementById('weaponModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const weaponForm = document.getElementById('weaponForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const weaponId = document.getElementById('weaponId');
+        const emptyState = document.getElementById('emptyState');
+        const totalCountElement = document.getElementById('totalCount');
+        const copyNotification = document.getElementById('copyNotification');
+
+        // 当前筛选和搜索状态
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWeapons();
+            setupEventListeners();
+            updateTotalCount();
+        });
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 搜索
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                renderWeapons();
+            });
+
+            // 筛选按钮
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentFilter = button.dataset.filter;
+                    renderWeapons();
+                });
+            });
+
+            // 添加武器按钮
+            addWeaponBtn.addEventListener('click', () => {
+                openModal();
+            });
+
+            // 关闭模态框
+            closeModal.addEventListener('click', closeModalHandler);
+            cancelBtn.addEventListener('click', closeModalHandler);
+
+            // 表单提交
+            weaponForm.addEventListener('submit', handleFormSubmit);
+            
+            // 点击模态框外部关闭
+            weaponModal.addEventListener('click', (e) => {
+                if (e.target === weaponModal) {
+                    closeModalHandler();
+                }
+            });
+        }
+
+        // 渲染武器列表
+        function renderWeapons() {
+            // 清空容器
+            weaponsContainer.innerHTML = '';
+            
+            // 筛选武器
+            const filteredWeapons = weapons.filter(weapon => {
+                // 根据筛选器筛选
+                if (currentFilter !== 'all' && weapon.category !== currentFilter) {
+                    return false;
+                }
+                
+                // 根据搜索词筛选
+                if (currentSearch) {
+                    const searchTerm = currentSearch.toLowerCase();
+                    return weapon.name.toLowerCase().includes(searchTerm) ||
+                           weapon.description.toLowerCase().includes(searchTerm) ||
+                           weapon.code.toLowerCase().includes(searchTerm);
+                }
+                
+                return true;
+            });
+            
+            // 如果没有结果，显示空状态
+            if (filteredWeapons.length === 0) {
+                emptyState.style.display = 'block';
+                weaponsContainer.appendChild(emptyState);
+                return;
+            } else {
+                emptyState.style.display = 'none';
+            }
+            
+            // 按类别分组
+            const weaponsByCategory = {};
+            
+            filteredWeapons.forEach(weapon => {
+                if (!weaponsByCategory[weapon.category]) {
+                    weaponsByCategory[weapon.category] = [];
+                }
+                weaponsByCategory[weapon.category].push(weapon);
+            });
+            
+            // 按类别顺序渲染
+            const categoryOrder = ['battle-rifle', 'sniper-rifle', 'marksman-rifle', 'assault-rifle', 'smg', 'compact-rifle', 'machine-gun'];
+            
+            categoryOrder.forEach(category => {
+                if (weaponsByCategory[category] && weaponsByCategory[category].length > 0) {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = `weapon-category category-${category}`;
+                    
+                    const categoryName = categoryMap[category];
+                    const weaponCount = weaponsByCategory[category].length;
+                    
+                    categoryDiv.innerHTML = `
+                        <div class="category-header">
+                            <span>${categoryName}</span>
+                            <span class="category-count">${weaponCount} 个</span>
+                        </div>
+                        <div class="weapon-list" id="list-${category}"></div>
+                    `;
+                    
+                    weaponsContainer.appendChild(categoryDiv);
+                    
+                    // 渲染该类别下的武器
+                    const weaponList = categoryDiv.querySelector(`#list-${category}`);
+                    
+                    weaponsByCategory[category].forEach(weapon => {
+                        const weaponCard = createWeaponCard(weapon);
+                        weaponList.appendChild(weaponCard);
+                    });
+                }
+            });
+            
+            updateTotalCount();
+        }
+
+        // 创建武器卡片
+        function createWeaponCard(weapon) {
+            const card = document.createElement('div');
+            card.className = 'weapon-card';
+            card.dataset.id = weapon.id;
+            
+            card.innerHTML = `
+                <div class="weapon-header">
+                    <div class="weapon-name">${weapon.name}</div>
+                    <div class="weapon-price">${weapon.price}万</div>
+                </div>
+                <div class="weapon-desc">${weapon.description || '无描述'}</div>
+                <div class="weapon-code">
+                    <div class="code-text">${weapon.code}</div>
+                    <div class="action-buttons">
+                        <button class="copy-btn" title="复制代码">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="edit-btn" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="delete-btn" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // 添加事件监听器
+            const copyBtn = card.querySelector('.copy-btn');
+            const editBtn = card.querySelector('.edit-btn');
+            const deleteBtn = card.querySelector('.delete-btn');
+            
+            copyBtn.addEventListener('click', () => copyWeaponCode(weapon.code));
+            editBtn.addEventListener('click', () => openModal(weapon));
+            deleteBtn.addEventListener('click', () => deleteWeapon(weapon.id));
+            
+            return card;
+        }
+
+        // 复制武器代码
+        function copyWeaponCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                // 显示复制成功提示
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // 打开模态框（添加或编辑）
+        function openModal(weapon = null) {
+            const modalTitle = document.getElementById('modalTitle');
+            const weaponForm = document.getElementById('weaponForm');
+            
+            if (weapon) {
+                // 编辑模式
+                modalTitle.textContent = '编辑武器';
+                weaponId.value = weapon.id;
+                document.getElementById('weaponName').value = weapon.name;
+                document.getElementById('weaponCategory').value = weapon.category;
+                document.getElementById('weaponPrice').value = weapon.price;
+                document.getElementById('weaponDescription').value = weapon.description || '';
+                document.getElementById('weaponCode').value = weapon.code;
+            } else {
+                // 添加模式
+                modalTitle.textContent = '添加新武器';
+                weaponForm.reset();
+                weaponId.value = '';
+            }
+            
+            weaponModal.style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModalHandler() {
+            weaponModal.style.display = 'none';
+            weaponForm.reset();
+        }
+
+        // 处理表单提交
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const id = weaponId.value;
+            const name = document.getElementById('weaponName').value;
+            const category = document.getElementById('weaponCategory').value;
+            const price = parseInt(document.getElementById('weaponPrice').value);
+            const description = document.getElementById('weaponDescription').value;
+            const code = document.getElementById('weaponCode').value;
+            
+            if (id) {
+                // 编辑现有武器
+                const index = weapons.findIndex(w => w.id == id);
+                if (index !== -1) {
+                    weapons[index] = { 
+                        id: parseInt(id), 
+                        name, 
+                        category, 
+                        price, 
+                        description, 
+                        code 
+                    };
+                }
+            } else {
+                // 添加新武器
+                weapons.push({ 
+                    id: nextId++, 
+                    name, 
+                    category, 
+                    price, 
+                    description, 
+                    code 
+                });
+            }
+            
+            // 保存到本地存储
+            localStorage.setItem('deltaWeapons', JSON.stringify(weapons));
+            
+            // 重新渲染武器列表
+            renderWeapons();
+            
+            // 关闭模态框
+            closeModalHandler();
+        }
+
+        // 删除武器
+        function deleteWeapon(id) {
+            if (confirm('确定要删除这个改枪码吗？')) {
+                weapons = weapons.filter(weapon => weapon.id !== id);
+                localStorage.setItem('deltaWeapons', JSON.stringify(weapons));
+                renderWeapons();
+            }
+        }
+
+        // 更新总数
+        function updateTotalCount() {
+            totalCountElement.textContent = weapons.length;
+        }
+
+        // 初始渲染
+        renderWeapons();
+    </script>
+</body>
+</html>
